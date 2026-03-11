@@ -13,7 +13,6 @@ const navItems = [
 
 export default function Navigation() {
   const { lang, toggleLang } = useLang();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -22,17 +21,9 @@ export default function Navigation() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-    return () => { document.body.style.overflow = ""; };
-  }, [menuOpen]);
-
   const handleNavClick = (href: string) => {
-    setMenuOpen(false);
-    setTimeout(() => {
-      const el = document.querySelector(href);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }, 400);
+    const el = document.querySelector(href);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -87,71 +78,8 @@ export default function Navigation() {
               <span className="text-blue-300">EN</span>
             </button>
           </div>
-          <button
-            className="flex flex-col gap-[5px] group"
-            onClick={() => setMenuOpen(true)}
-            aria-label="Open menu"
-          >
-            <span className="block w-6 h-[1px] bg-current transition-all" />
-            <span className="block w-6 h-[1px] bg-current transition-all" />
-            <span className="block w-4 h-[1px] bg-current group-hover:w-6 transition-all" />
-          </button>
         </div>
       </header>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 z-[100] bg-white flex flex-col"
-          >
-            <div className="px-6 md:px-12 py-5 flex items-center justify-between">
-              <span className="flex items-center gap-2.5">
-                <Image src="/icon.png" alt="bizneco" width={28} height={28} className="rounded-sm" />
-                <span className="text-sm tracking-[0.3em] font-light">bizneco</span>
-              </span>
-              <button
-                className="relative w-8 h-8 flex items-center justify-center"
-                onClick={() => setMenuOpen(false)}
-                aria-label="Close menu"
-              >
-                <span className="absolute block w-6 h-[1px] bg-current rotate-45" />
-                <span className="absolute block w-6 h-[1px] bg-current -rotate-45" />
-              </button>
-            </div>
-
-            <nav className="flex-1 flex flex-col items-center justify-center gap-2">
-              {navItems.map((item, i) => (
-                <motion.button
-                  key={item.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.07, duration: 0.4 }}
-                  className="text-4xl md:text-6xl font-light tracking-[0.15em] uppercase hover:opacity-30 transition-opacity py-3"
-                  onClick={() => handleNavClick(item.href)}
-                >
-                  {lang === "ja" ? item.ja : item.en}
-                </motion.button>
-              ))}
-            </nav>
-
-            <div className="px-6 md:px-12 py-8 flex items-center justify-between">
-              <button
-                className="text-xs tracking-[0.2em] uppercase hover:opacity-50 transition-opacity"
-                onClick={toggleLang}
-              >
-                {lang === "ja" ? "EN" : "JA"}
-              </button>
-              <span className="text-xs tracking-widest text-gray-400">
-                © 2026
-              </span>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </>
   );
 }
