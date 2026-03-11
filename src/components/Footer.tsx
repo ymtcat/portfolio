@@ -16,15 +16,22 @@ export default function Footer() {
           {t("All rights reserved.", "All rights reserved.")}
         </p>
         <nav className="flex gap-6">
-          {["Twitter / X", "Instagram"].map((link) => (
-            <a
-              key={link}
-              href="#"
-              className="text-xs tracking-widest text-gray-400 hover:text-gray-800 transition-colors uppercase"
-            >
-              {link}
-            </a>
-          ))}
+          <a
+            href="https://x.com/ai_niki"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs tracking-widest text-gray-400 hover:text-gray-800 transition-colors uppercase"
+          >
+            X
+          </a>
+          <a
+            href="https://note.com/ai_niki"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs tracking-widest text-gray-400 hover:text-gray-800 transition-colors uppercase"
+          >
+            note
+          </a>
         </nav>
       </div>
     </footer>

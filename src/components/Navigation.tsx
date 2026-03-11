@@ -56,13 +56,37 @@ export default function Navigation() {
           <span className="text-sm tracking-[0.3em] font-light">bizneco</span>
         </button>
 
-        <div className="flex items-center gap-6">
-          <button
-            className="text-xs tracking-[0.2em] uppercase hover:opacity-50 transition-opacity"
-            onClick={toggleLang}
-          >
-            {lang === "ja" ? "EN" : "JA"}
-          </button>
+        <div className="flex items-center gap-4">
+          {/* SNS + 言語トグルピル */}
+          <div className="flex items-center gap-2 bg-white/90 rounded-full px-3 py-1 shadow-sm">
+            <a
+              href="https://x.com/ai_niki"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[11px] font-semibold text-blue-700 border border-blue-100 hover:bg-blue-50 transition-colors"
+              aria-label="X"
+            >
+              X
+            </a>
+            <a
+              href="https://note.com/ai_niki"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[11px] font-semibold text-blue-700 border border-blue-100 hover:bg-blue-50 transition-colors"
+              aria-label="note"
+            >
+              n
+            </a>
+            <button
+              className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.15em] text-blue-700"
+              onClick={toggleLang}
+            >
+              <span className={lang === "ja" ? "text-blue-700" : "text-blue-300"}>
+                JA
+              </span>
+              <span className="text-blue-300">EN</span>
+            </button>
+          </div>
           <button
             className="flex flex-col gap-[5px] group"
             onClick={() => setMenuOpen(true)}
