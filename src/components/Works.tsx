@@ -45,6 +45,17 @@ const works: Work[] = [
     url: "https://ai-dating-web-lp.vercel.app/",
   },
   {
+    id: 10,
+    category: "other",
+    title: "AIニキ｜note",
+    titleEn: "AI Niki | note",
+    year: "2026",
+    image: "/work-note.png",
+    width: 1024,
+    height: 684,
+    url: "https://note.com/ai_niki",
+  },
+  {
     id: 8,
     category: "web",
     title: "AIニキ Growth Dashboard",
