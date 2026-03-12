@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "open": "open http://localhost:3000"
   },
   "dependencies": {
     "framer-motion": "^12.35.2",

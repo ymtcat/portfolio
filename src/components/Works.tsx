@@ -8,7 +8,6 @@ import { useLang } from "@/context/LanguageContext";
 const categories = [
   { id: "all", ja: "ALL", en: "ALL" },
   { id: "design", ja: "デザイン", en: "DESIGN" },
-  { id: "illustration", ja: "イラスト", en: "ILLUSTRATION" },
   { id: "web", ja: "WEB", en: "WEB" },
   { id: "other", ja: "その他", en: "OTHER" },
 ];
@@ -50,20 +49,21 @@ const works: Work[] = [
     title: "AIニキ｜note",
     titleEn: "AI Niki | note",
     year: "2026",
-    image: "/work-note.png",
+    image: "/work-note-v2.png",
     width: 1024,
-    height: 684,
+    height: 576,
+    aspectRatio: "16/9",
     url: "https://note.com/ai_niki",
   },
   {
     id: 8,
     category: "web",
-    title: "AIニキ Growth Dashboard",
+    title: "AIニキ Dashboard",
     titleEn: "AI Niki Growth Dashboard",
     year: "2026",
-    image: "/work-ai-niki.png",
+    image: "/work-ai-niki-v2.png",
     width: 1024,
-    height: 539,
+    height: 518,
     url: "https://ai-niki-dashboard.vercel.app/",
   },
   {
@@ -78,58 +78,36 @@ const works: Work[] = [
     url: null,
   },
   {
-    id: 7,
+    id: 11,
     category: "design",
-    title: "Work Title 02",
-    titleEn: "Work Title 02",
+    title: "ゲーム機 買取バナー",
+    titleEn: "3DS Trade-in Banner",
     year: "2025",
-    image: null,
-    width: 1200,
-    height: 1500,
+    image: "/work-3ds-banner.png",
+    width: 1024,
+    height: 1024,
     url: null,
   },
   {
-    id: 3,
-    category: "illustration",
-    title: "Work Title 03",
-    titleEn: "Work Title 03",
-    year: "2025",
-    image: null,
-    width: 800,
-    height: 600,
-    url: null,
-  },
-  {
-    id: 4,
-    category: "web",
-    title: "Work Title 04",
-    titleEn: "Work Title 04",
-    year: "2024",
-    image: null,
-    width: 1200,
-    height: 900,
-    url: null,
-  },
-  {
-    id: 5,
+    id: 12,
     category: "design",
-    title: "Work Title 05",
-    titleEn: "Work Title 05",
-    year: "2024",
-    image: null,
-    width: 1000,
-    height: 1000,
+    title: "広告運用 無料相談バナー",
+    titleEn: "bizneco Ad Operations Free Consultation Banner",
+    year: "2025",
+    image: "/work-bizneco-ad.png",
+    width: 736,
+    height: 736,
     url: null,
   },
   {
-    id: 6,
-    category: "other",
-    title: "Work Title 06",
-    titleEn: "Work Title 06",
-    year: "2023",
-    image: null,
-    width: 1600,
-    height: 900,
+    id: 13,
+    category: "design",
+    title: "biznecoGYM バナー",
+    titleEn: "biznecoGYM Body Transformation Gym Ad",
+    year: "2025",
+    image: "/work-bizneco-gym.png",
+    width: 736,
+    height: 736,
     url: null,
   },
 ];
@@ -151,14 +129,6 @@ export default function Works() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <div>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6 }}
-              className="section-label mb-3"
-            >
-              WORKS
-            </motion.p>
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -226,7 +196,7 @@ export default function Works() {
                               src={work.image}
                               alt={work.title}
                               fill
-                              className="object-cover"
+                              className="object-contain object-left-top"
                               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                             />
                           </div>
